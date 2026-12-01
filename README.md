@@ -2,7 +2,7 @@
 
 An inventory and orders dashboard for a small shop. Log in, manage products and stock, review orders, and see the key numbers on one screen.
 
-**Live demo:** <Stockroom>[https://stockroom-orpin.vercel.app/]
+**Live demo:** [stockroom-orpin.vercel.app](https://stockroom-orpin.vercel.app)
 **Demo login:** `emilys` / `emilyspass`
 
 > 🚧 In progress. Built week by week in December 2026. See the roadmap below for what works today.
