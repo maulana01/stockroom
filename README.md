@@ -1,78 +1,57 @@
-# React + TypeScript + Vite
+# Stockroom
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An inventory and orders dashboard for a small shop. Log in, manage products and stock, review orders, and see the key numbers on one screen.
 
-Currently, two official plugins are available:
+**Live demo:** <Stockroom>[https://stockroom-orpin.vercel.app/]
+**Demo login:** `emilys` / `emilyspass`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> 🚧 In progress. Built week by week in December 2026. See the roadmap below for what works today.
 
-## React Compiler
+## Why I built it
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+I've spent three years building Odoo systems for real businesses: dealerships, clinics, garment makers and distributors. Inventory, stock levels and sales orders are problems I deal with every day on the backend. Stockroom is me building the other side: a fast, clear frontend for the same kind of work, using React and TypeScript.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Roadmap
 
-## Expanding the ESLint configuration
+- [x] Project setup: Vite, React, TypeScript, Tailwind CSS, deployed on Vercel
+- [ ] App layout with sidebar navigation, responsive on mobile
+- [ ] Login with form validation and protected pages
+- [ ] Products table with search, category filter, sorting and pagination (filters kept in the URL)
+- [ ] Product details, plus create, edit and delete with validation
+- [ ] Orders list and order details
+- [ ] Dashboard with key numbers, a stock-by-category chart and a low-stock list
+- [ ] Dark mode and accessibility pass
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Built with
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [React](https://react.dev) and [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vite.dev)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [DummyJSON](https://dummyjson.com) as the demo API
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+More libraries (React Router, TanStack Query, React Hook Form, Zod, Zustand, Recharts) will be added as each feature is built.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run locally
 
+Requires Node.js 20 or newer.
+
+```bash
+git clone https://github.com/maulana01/stockroom.git
+cd stockroom
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## About the demo API
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Stockroom uses [DummyJSON](https://dummyjson.com), a free demo API. Create, edit and delete requests return realistic responses but aren't saved on the server, so the app updates its own cache to show the change. In a real deployment this would point at a real backend, such as an Odoo REST API.
 
-```
+## What I learned
+
+Notes added as the project grows.
+
+## Author
+
+**Maulana Imam Malik** · [Portfolio](https://maulana01.github.io) · [LinkedIn](https://www.linkedin.com/in/maulanaimammalik) · [GitHub](https://github.com/maulana01)
